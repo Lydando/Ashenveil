@@ -106,6 +106,7 @@ function reset(){
  plats=[{x:b0[0],y:0,w:b0[1]-b0[0],h:16,s:1,z:0}];plats[0].img=platSprite(plats[0]);last={cx:c0,y:0,w:40};last2=null;wsp=[];parts=[];ghosts=[];maxH=0;E=[];B=[];fx=[];hs=0;arena=null;ga=null;nextGate=-1e12;level=0;bn='';bnT=0;
  cam=-28-Hv*.6;camX=P.x+9-W/2;bestPx=best*10;gen();
 }
+function doorMk(y){const q=bnd(y),w=Math.min(148,q[1]-q[0]-32),x=(q[0]+q[1]-w)/2,p={x,y,w,h:12,s:Math.random(),door:true,ceil:true,z:2};p.img=platSprite(p);plats.push(p);return p}
 function gen(){while(last.y>cam-700){
  const hd=-last.y,hard=Math.min(1,hd/6000);
  const y=last.y-(66+Math.random()*(30+hard*10)),bb=bnd(y),L=bb[0],R=bb[1];
@@ -139,6 +140,8 @@ function hurtP(dmg,dir){
  if(vibrationOn&&navigator.vibrate)try{navigator.vibrate(28)}catch(e){}
  if(P.hp<=0)die();
 }
+function bnr(message){bn=String(message);bnT=1.8}
+function heal(){if(!P||state!=='play'||P.healCharges<=0||P.hp>=5)return false;P.healCharges--;P.hp=Math.min(5,P.hp+1);sfx('heal');burst(P.x+P.w/2,P.y+P.h/2,18,'135,255,210',155,18);fx.push({k:'heal',x:P.x+P.w/2,y:P.y+P.h/2,t:.4,f:1});return true}
 function burst(x,y,n,c,sp,up){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(up||0),l:.4+Math.random()*.5,m:.9,c})}}
 function begin(){audioInit();if(AC&&AC.state=='suspended')AC.resume();if(state=='play')return;if(state=='dead'&&performance.now()-deadAt<700)return;reset();K.l=K.r=K.j=K.d=K.u=K.g=0;jBuf=dBuf=aBuf=gBuf=0;state='play';document.getElementById('startBtn').disabled=true;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();document.getElementById('pauseBtn').style.display='flex';document.getElementById('ov').style.display='none';document.getElementById('ov').style.opacity=0;document.getElementById('ov').style.pointerEvents='none'}
 function pauseGame(){
