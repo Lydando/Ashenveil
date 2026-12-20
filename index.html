@@ -422,7 +422,7 @@ function draw(){
  for(const q of ghosts)drawPlayer(q.x,q.y-cam,q.f,q.l*2.2,1.15,.9,true);
  for(const q of parts){const al=Math.max(0,q.l/q.m);if(q.c[0]=='2'&&q.c[1]=='5'){g.globalCompositeOperation='lighter';g.globalAlpha=al;g.drawImage(glow,q.x-4,q.y-cam-4,8,8);g.globalCompositeOperation='source-over';g.globalAlpha=1}else{g.fillStyle=`rgba(${q.c},${al})`;g.fillRect(q.x,q.y-cam,2,2)}}
  drawEnemies();
- if(state=='play'||state=='paused'){P.ph=(P.ph||0)+Math.abs(P.vx)*.00055;drawGrappleLine();drawPlayer(P.x,P.y-cam,P.face,P.inv>0&&((time*20|0)%2)?.35:1,P.sx,P.sy)}
+ if(state=='play'||state=='paused'){P.ph=(P.ph||0)+Math.abs(P.vx)*.00055;drawPlayer(P.x,P.y-cam,P.face,P.inv>0&&((time*20|0)%2)?.35:1,P.sx,P.sy)}
  g.setTransform(sc,0,0,sc,0,0);
  for(const m of motes){const mx=((m.x+Math.sin(time*.4+m.y)*14-camX*.35*m.s)%W+W)%W,my=((m.y-time*8*m.s-cam*.3*m.s)%Hv+Hv)%Hv;g.globalCompositeOperation='lighter';g.globalAlpha=.3*m.s;g.drawImage(glow,mx-3,my-3,6,6)}
  g.globalCompositeOperation='source-over';g.globalAlpha=1;
