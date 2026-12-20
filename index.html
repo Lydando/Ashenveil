@@ -132,6 +132,13 @@ function hurt(){const x0=P.x+3,x1=P.x+P.w-3,y0=P.y+5,y1=P.y+P.h-1;
  const q=wb(P.y,P.h);
  for(const k of wsp)if(k.y0<y1&&k.y1>y0){if(k.side<0&&P.x<q[0]+13)return true;if(k.side>0&&P.x+P.w>q[1]-13)return true}
  return false}
+function hurtP(dmg,dir){
+ if(!P||state!=='play'||P.inv>0)return;
+ P.hp=Math.max(0,P.hp-dmg);P.inv=.95;P.dash=0;P.gActive=false;P.vx=(dir||-P.face)*250;P.vy=Math.min(P.vy,-220);P.sx=.82;P.sy=1.18;
+ sfx('hurt');shake=Math.max(shake,7);burst(P.x+P.w/2,P.y+P.h/2,16,'255,135,100',190,22);
+ if(vibrationOn&&navigator.vibrate)try{navigator.vibrate(28)}catch(e){}
+ if(P.hp<=0)die();
+}
 function burst(x,y,n,c,sp,up){for(let i=0;i<n;i++){const a=Math.random()*6.28,s=Math.random()*sp;parts.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s-(up||0),l:.4+Math.random()*.5,m:.9,c})}}
 function begin(){audioInit();if(AC&&AC.state=='suspended')AC.resume();if(state=='play')return;if(state=='dead'&&performance.now()-deadAt<700)return;reset();K.l=K.r=K.j=K.d=K.u=K.g=0;jBuf=dBuf=aBuf=gBuf=0;state='play';document.getElementById('startBtn').disabled=true;if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();document.getElementById('pauseBtn').style.display='flex';document.getElementById('ov').style.display='none';document.getElementById('ov').style.opacity=0;document.getElementById('ov').style.pointerEvents='none'}
 function pauseGame(){
