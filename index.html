@@ -15,7 +15,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 #zl{position:fixed;left:0;top:0;bottom:0;width:48%;touch-action:none}
 #sb{position:fixed;left:calc(env(safe-area-inset-left,0px) + 34px);bottom:30px;width:110px;height:110px;border-radius:50%;border:2px solid rgba(243,220,176,.25);background:rgba(243,220,176,.05);pointer-events:none;opacity:.55}
 #sk{position:absolute;left:32px;top:32px;width:46px;height:46px;border-radius:50%;background:rgba(243,220,176,.28);border:1.5px solid rgba(243,220,176,.5)}
-#bj{right:calc(env(safe-area-inset-right,0px) + 18px);width:80px;height:80px}#bd{right:calc(env(safe-area-inset-right,0px) + 44px);bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}#ba{right:calc(env(safe-area-inset-right,0px) + 108px);bottom:calc(env(safe-area-inset-bottom,0px) + 30px);width:76px;height:76px}#bg{right:calc(env(safe-area-inset-right,0px) + 118px);bottom:calc(env(safe-area-inset-bottom,0px) + 118px);width:70px;height:70px}
+#bj{right:calc(env(safe-area-inset-right,0px) + 24px);width:80px;height:80px}#bd{right:calc(env(safe-area-inset-right,0px) + 24px);bottom:calc(env(safe-area-inset-bottom,0px) + 118px)}#ba{right:calc(env(safe-area-inset-right,0px) + 122px);bottom:calc(env(safe-area-inset-bottom,0px) + 24px);width:76px;height:76px}#bg{right:calc(env(safe-area-inset-right,0px) + 112px);bottom:calc(env(safe-area-inset-bottom,0px) + 118px);width:70px;height:70px}#bh{right:calc(env(safe-area-inset-right,0px) + 210px);bottom:calc(env(safe-area-inset-bottom,0px) + 32px);width:58px;height:58px;font-size:11px}#bh[disabled]{opacity:.38}
 #mu,#pauseBtn{position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);width:40px;height:40px;border-radius:50%;background:rgba(243,220,176,.08);border:1.5px solid rgba(243,220,176,.3);display:flex;align-items:center;justify-content:center;font-size:17px;z-index:6;touch-action:none;backdrop-filter:blur(5px);color:#f3dcb0}
 #mu{right:calc(env(safe-area-inset-right,0px) + 14px)}
 #pauseBtn{display:none;right:calc(env(safe-area-inset-right,0px) + 62px);cursor:pointer}
@@ -60,7 +60,7 @@ canvas{position:fixed;inset:0;width:100%;height:100%;display:block}
 <canvas id="c"></canvas>
 <div id="hud"><b id="h">0 m</b><small id="bs"></small></div>
 <div id="zl"></div><div id="sb"><div id="sk"></div></div>
-<div class="b" id="bd">dash</div><div class="b" id="ba">strike</div><div class="b" id="bg">line</div><div class="b" id="bj">jump</div>
+<div class="b" id="bd">dash</div><div class="b" id="ba">strike</div><div class="b" id="bg">line</div><div class="b" id="bj">jump</div><div class="b" id="bh">heal</div>
 <div id="mu" role="button" aria-label="Toggle sound" title="Toggle sound">&#128266;</div><button id="pauseBtn" aria-label="Pause game" title="Pause (Esc)">Ⅱ</button>
 <div id="rot">Rotate your phone to landscape<br>to play Ashenveil</div>
 <div id="ov"><section class="menuCard"><div class="sig">ENDLESS 2D CLIMBER</div><h1>ASHENVEIL</h1><div class="tagline">VERTICAL ACTION</div><div class="rule"></div>
@@ -74,7 +74,7 @@ const T={run:215,accG:7000,accA:3400,grav:1450,jump:680,cut:.45,dash:720,dashT:.
 let W=360;const WALL=16;
 const cv=document.getElementById('c'),g=cv.getContext('2d');
 let sc,Hv;
-function rs(){const d=Math.min(devicePixelRatio||1,2.5);cv.width=innerWidth*d;cv.height=innerHeight*d;sc=cv.height/360;Hv=360;W=cv.width/sc}
+function rs(){const d=Math.min(devicePixelRatio||1,2.5);cv.width=innerWidth*d;cv.height=innerHeight*d;Hv=matchMedia('(pointer:coarse)').matches?300:360;sc=cv.height/Hv;W=cv.width/sc}
 addEventListener('resize',rs);rs();
 // ---------- input ----------
 const K={l:0,r:0,j:0,d:0,u:0,g:0};let jBuf=0,dBuf=0,aBuf=0,gBuf=0;
@@ -85,9 +85,9 @@ function mv(e){let dx=e.clientX-ax,dy=e.clientY-ay;const d=Math.hypot(dx,dy),m=4
 zl.addEventListener('pointerdown',e=>{if(sid!==null)return;e.preventDefault();sid=e.pointerId;try{zl.setPointerCapture(sid)}catch(_){}ax=e.clientX;ay=e.clientY;sbPlace();sb.style.opacity=1;mv(e)});
 zl.addEventListener('pointermove',e=>{if(e.pointerId===sid)mv(e)});
 const sEnd=e=>{if(e.pointerId!==sid)return;sid=null;K.l=K.r=K.d=K.u=0;sb.style.cssText='';sk.style.transform=''};
-zl.addEventListener('pointerup',sEnd);zl.addEventListener('pointercancel',sEnd);bind('bj',v=>{K.j=v;if(v)jBuf=T.buffer});bind('bd',v=>{if(v)dBuf=T.buffer});bind('ba',v=>{if(v)aBuf=T.buffer});bind('bg',v=>{K.g=v;if(v)gBuf=T.buffer});
+zl.addEventListener('pointerup',sEnd);zl.addEventListener('pointercancel',sEnd);bind('bj',v=>{K.j=v;if(v)jBuf=T.buffer});bind('bd',v=>{if(v)dBuf=T.buffer});bind('ba',v=>{if(v)aBuf=T.buffer});bind('bg',v=>{K.g=v;if(v)gBuf=T.buffer});bind('bh',v=>{if(v)heal()});
 const km={ArrowLeft:'l',KeyA:'l',ArrowRight:'r',KeyD:'r',Space:'j',ArrowUp:'j',KeyZ:'j',KeyW:'j',ArrowDown:'d',KeyS:'d'};
-addEventListener('keydown',e=>{const gameKey=!!km[e.code]||e.code==='KeyX'||e.code==='ShiftLeft'||e.code==='ShiftRight'||e.code==='KeyC'||e.code==='KeyK'||e.code==='KeyJ'||e.code==='KeyE';if(e.code==='Space'||(state==='play'&&gameKey))e.preventDefault();if(e.repeat)return;if(state==='play'){const k=km[e.code];if(k){K[k]=1;if(k==='j')jBuf=T.buffer}if(e.code==='ArrowUp'||e.code==='KeyW')K.u=1;if(e.code==='KeyX'||e.code==='ShiftLeft'||e.code==='ShiftRight')dBuf=T.buffer;if(e.code==='KeyC'||e.code==='KeyK'||e.code==='KeyJ')aBuf=T.buffer;if(e.code==='KeyE'){K.g=1;gBuf=T.buffer}}if(e.code==='Escape'){if(state==='play')pauseGame();else if(state==='paused')resumeGame();e.preventDefault();return}if(e.code==='Enter'&&state!=='play'&&state!=='paused')begin()});
+addEventListener('keydown',e=>{const gameKey=!!km[e.code]||e.code==='KeyX'||e.code==='ShiftLeft'||e.code==='ShiftRight'||e.code==='KeyC'||e.code==='KeyK'||e.code==='KeyJ'||e.code==='KeyE'||e.code==='KeyH';if(e.code==='Space'||(state==='play'&&gameKey))e.preventDefault();if(e.repeat)return;if(state==='play'){const k=km[e.code];if(k){K[k]=1;if(k==='j')jBuf=T.buffer}if(e.code==='ArrowUp'||e.code==='KeyW')K.u=1;if(e.code==='KeyX'||e.code==='ShiftLeft'||e.code==='ShiftRight')dBuf=T.buffer;if(e.code==='KeyC'||e.code==='KeyK'||e.code==='KeyJ')aBuf=T.buffer;if(e.code==='KeyE'){K.g=1;gBuf=T.buffer}if(e.code==='KeyH')heal()}if(e.code==='Escape'){if(state==='play')pauseGame();else if(state==='paused')resumeGame();e.preventDefault();return}if(e.code==='Enter'&&state!=='play'&&state!=='paused')begin()});
 addEventListener('keyup',e=>{if(e.code==='Space')e.preventDefault();const k=km[e.code];if(k)K[k]=0;if(e.code=='ArrowUp'||e.code=='KeyW')K.u=0;if(e.code==='KeyE')K.g=0});
 // ---------- state ----------
 let P,plats,cam,last,parts,ghosts,state='menu',best=0,bestPx=0,maxH=0,shake=0,time=0,deadAt=0;
@@ -102,7 +102,7 @@ const wb=(y,h)=>{const a=bnd(y+h*.5);return[a[0],a[1]]};
 let camX=0,last2=null,wsp=[],E=[],B=[],fx=[],hs=0,arena=null,ga=null,nextGate=-1000,level=0,bn='',bnT=0;
 function reset(){
  const b0=bnd(0),c0=(b0[0]+b0[1])/2;
- P={x:c0-9,y:-28,w:18,h:28,vx:0,vy:0,face:1,gr:false,coy:0,wcoy:0,wd:0,wall:0,dash:0,dcd:0,can:true,lock:0,jmp:false,sx:1,sy:1,swing:0,hp:5,inv:0,sw:0,at:0,ac:0,cmb:0,cmbT:0,pg:0,dn:false,dashX:1,dashY:0,gActive:false,gx:0,gy:0,gax:0,gay:0,gAge:0,gKind:''};
+ P={x:c0-9,y:-28,w:18,h:28,vx:0,vy:0,face:1,gr:false,coy:0,wcoy:0,wd:0,wall:0,dash:0,dcd:0,can:true,lock:0,jmp:false,sx:1,sy:1,swing:0,hp:5,inv:0,sw:0,at:0,ac:0,cmb:0,cmbT:0,pg:0,dn:false,dashX:1,dashY:0,gActive:false,gx:0,gy:0,gax:0,gay:0,gAge:0,gKind:'',hitStreak:0,healCharges:0};
  plats=[{x:b0[0],y:0,w:b0[1]-b0[0],h:16,s:1,z:0}];plats[0].img=platSprite(plats[0]);last={cx:c0,y:0,w:40};last2=null;wsp=[];parts=[];ghosts=[];maxH=0;E=[];B=[];fx=[];hs=0;arena=null;ga=null;nextGate=-1e12;level=0;bn='';bnT=0;
  cam=-28-Hv*.6;camX=P.x+9-W/2;bestPx=best*10;gen();
 }
@@ -148,7 +148,7 @@ function bindRecord(){
 }
 function bindControls(){
  const b=document.getElementById('controlsBtn');b.textContent='How to Play';
- b.onclick=()=>setPage('Move with intention. Strike to survive.','PC: A / D or ← / → move • Space / W / ↑ jump • J / C / K strike • X / Shift dash • E grapple • S / ↓ downward strike. Dash follows your held direction. Hold toward a wall to cling and slide; jump there to wall-jump. Down-strike an enemy or spike in midair to pogo and refresh dash. E grapples the first enemy or ledge in range. Touch: left side moves; action buttons are on the right.');
+ b.onclick=()=>setPage('Move with intention. Strike to survive.','PC: A / D or ← / → move • Space / W / ↑ jump • J / C / K strike • X / Shift dash • E grapple • S / ↓ downward strike. Dash follows your held direction. Hold toward a wall to cling and slide; jump there to wall-jump. Down-strike an enemy or spike in midair to pogo and refresh dash. E grapples the first enemy or ledge in range; H heals when charged. Earn one heal charge every 3 enemy hits (up to 3). Hold Up while clinging to grip the wall. Touch: joystick lower-left, actions lower-right.');
 }
 function bindOptions(){const b=document.getElementById('optionsBtn');b.textContent='Options';b.onclick=showOptions}
 function savePrefs(){try{localStorage.setItem('es_mute',muted?'1':'0');localStorage.setItem('es_shake',screenShake?'1':'0');localStorage.setItem('es_vibe',vibrationOn?'1':'0')}catch(e){}}
@@ -174,7 +174,7 @@ function showOptions(){
 function showHome(){
  document.getElementById('ov').style.display='flex';document.getElementById('startBtn').disabled=false;document.querySelector('.menuCard h1').textContent='ASHENVEIL';
  document.getElementById('t1').textContent='Climb. Fight. Keep rising.';
- document.getElementById('t2').textContent='Move, jump, strike, and pogo through a new route every run.';
+ document.getElementById('t2').textContent='Move, jump, dash, grapple, strike, pogo, and heal through a new route every run.';
  document.getElementById('startBtn').textContent='Begin the climb';document.getElementById('startBtn').onclick=begin;
  document.getElementById('menuHint').textContent='ENTER / TAP TO BEGIN';bindRecord();bindControls();bindOptions();
 }
@@ -221,7 +221,7 @@ function step(dt){
  if(dBuf>0&&P.can&&P.dash<=0&&P.dcd<=0&&!P.gActive){
   let dx=K.r-K.l,dy=(K.d?1:0)-(K.u?1:0);if(!dx&&!dy)dx=P.face;const dm=Math.hypot(dx,dy)||1;dx/=dm;dy/=dm;
   sfx('dash');if(Math.abs(dx)>.2)P.face=dx>0?1:-1;P.dashX=dx;P.dashY=dy;P.dash=T.dashT;P.can=false;P.dcd=.22;dBuf=0;P.vx=dx*T.dash;P.vy=dy*T.dash;shake=3;
-  P.sx=1.35;P.sy=.75;if(vibrationOn&&navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
+  P.sx=1.05+Math.abs(dx)*.45;P.sy=1.05+Math.abs(dy)*.5;if(vibrationOn&&navigator.vibrate)try{navigator.vibrate(8)}catch(e){}
   burst(P.x+9,P.y+14,14,'255,170,70',90,0);
  }
  if(P.dash>0){
@@ -241,7 +241,7 @@ function step(dt){
   }
   if(!P.gActive&&!K.j&&P.jmp&&P.vy<-140){P.vy*=T.cut;P.jmp=false}
   if(P.vy>0)P.jmp=false;
-  if(!P.gActive&&P.wall&&!P.gr&&P.vy>0&&dir==P.wall){P.vy=Math.min(P.vy,T.slide);P.vx=P.wall*60;if(Math.random()<.2)burst(P.wall>0?P.x+P.w:P.x,P.y+8,1,'200,190,170',30,0)}
+  if(!P.gActive&&P.wall&&!P.gr&&dir==P.wall){P.vy=K.u?Math.min(P.vy,0):Math.min(P.vy,T.slide);P.vx=P.wall*60;if(Math.random()<.2)burst(P.wall>0?P.x+P.w:P.x,P.y+8,1,'200,190,170',30,0)}
  }
  P.x+=P.vx*dt;
  clampX();
@@ -472,7 +472,7 @@ const SFX={
  seal:()=>{tone(60,0,.8,'sawtooth',.14,30);noise(0,.55,.22,280,70);[220,330].forEach((f,i)=>tone(f,.06*i,.5,'sine',.028,f*.8,true))},
  open:()=>[392,523,659,784].forEach((f,i)=>tone(f,i*.08,.6,'triangle',.07)),
  pogo:()=>{noise(0,.08,.13,900,3500);tone(285,0,.18,'sine',.085,660,true);tone(570,.025,.2,'triangle',.04,1040,true)},
- grapple:()=>{noise(0,.12,.12,800,2700);tone(420,0,.22,'triangle',.055,980,true)},dry:()=>tone(180,0,.08,'sine',.025,120),
+ grapple:()=>{noise(0,.12,.12,800,2700);tone(420,0,.22,'triangle',.055,980,true)},heal:()=>{tone(520,0,.2,'sine',.05,900);tone(780,.08,.25,'triangle',.04,1120)},dry:()=>tone(180,0,.08,'sine',.025,120),
  slam:()=>{noise(0,.4,.48,400,48);tone(70,0,.42,'sine',.23,27);tone(145,.02,.2,'triangle',.07,40)},
  roar:()=>{tone(90,0,.9,'sawtooth',.16,42);noise(0,.8,.24,300,65)},
  bell:()=>[0,7,12,19].forEach((s,i)=>tone(220*Math.pow(2,s/12),i*.055,1.35,'sine',.064))
@@ -557,8 +557,8 @@ function drawGrappleLine(){
 function doorMk(y){const b=bnd(y),o={x:b[0]-40,y,w:b[1]-b[0]+80,h:14,s:.5,z:0,door:1,ceil:false};o.img=platSprite(o);plats.push(o);return o}
 function bnr(t){bn=t;bnT=2}
 function hurtP(n,dx){if(P.inv>0||P.dash>0||state!='play')return;sfx('hurt');P.hp-=n;P.inv=1.1;P.vx=dx*230;P.vy=-300;P.lock=.15;hs=.07;shake=9;burst(P.x+9,P.y+14,16,'255,120,90',200,0);if(P.hp<=0)die()}
-function pogo(){sfx('pogo');P.vy=-640;P.can=true;P.dcd=0;P.coy=0;P.jmp=false;P.at=.06;hs=.055;shake=4;burst(P.x+9,P.y+P.h,16,'130,255,238',190,100);burst(P.x+9,P.y+P.h,8,'255,224,158',150,55);fx.push({k:'po',x:P.x+9,y:P.y+P.h,t:.22,f:P.face})}
-function hitE(e,dmg){sfx('hit');const br=e.t=='brute'||e.t=='boss',cx=e.x+e.w/2,cy=e.y+e.h/2;e.hp-=dmg;e.fl=.16;e.stagger=Math.max(e.stagger||0,br?.045:.18);if(!P.dn)e.kv+=P.face*(br?70:(P.cmb==3?430:300));if(e.st==1&&!br){e.st=0;e.lt=.8}
+function heal(){if(!P||state!=='play'||P.healCharges<=0||P.hp>=5)return;P.healCharges--;P.hp=Math.min(5,P.hp+1);sfx('heal');burst(P.x+9,P.y+12,18,'135,255,210',155,18);fx.push({k:'heal',x:P.x+9,y:P.y+12,t:.45,f:1})}\nfunction pogo(){sfx('pogo');P.vy=-640;P.can=true;P.dcd=0;P.coy=0;P.jmp=false;P.at=.06;hs=.055;shake=4;burst(P.x+9,P.y+P.h,16,'130,255,238',190,100);burst(P.x+9,P.y+P.h,8,'255,224,158',150,55);fx.push({k:'po',x:P.x+9,y:P.y+P.h,t:.22,f:P.face})}
+function hitE(e,dmg){sfx('hit');P.hitStreak++;if(P.hitStreak>=3){P.hitStreak=0;P.healCharges=Math.min(3,P.healCharges+1);bnr('HEAL READY')}const br=e.t=='brute'||e.t=='boss',cx=e.x+e.w/2,cy=e.y+e.h/2;e.hp-=dmg;e.fl=.16;e.stagger=Math.max(e.stagger||0,br?.045:.18);if(!P.dn)e.kv+=P.face*(br?70:(P.cmb==3?430:300));if(e.st==1&&!br){e.st=0;e.lt=.8}
  hs=br?.13:.1;shake=Math.max(shake,br?8:7);burst(cx,cy,18,'255,232,178',240,24);burst(cx,cy,9,'130,245,232',175,10);
  if(e.hp<=0){sfx('kill');if(e.t=='boss'){bnr('THE WARDEN FALLS');P.hp=5}E.splice(E.indexOf(e),1);burst(cx,cy,26,'255,170,80',240,40);burst(cx,cy,10,'180,140,255',160,0);hs=.1;shake=9;if(P.hp<5&&(br||Math.random()<.28))P.hp++}
  else if(e.st==1&&!br){e.st=0;e.lt=1}}
@@ -720,7 +720,7 @@ function frame(n){
  try{draw()}catch(e){console.error(e)}
  music(dt);
  document.getElementById('h').textContent=Math.floor(maxH)+' m';
- document.getElementById('bs').textContent=best?'best '+best+' m':'';
+ document.getElementById('bs').textContent=(best?'best '+best+' m':'')+(P&&state==='play'?'  •  HEAL '+P.healCharges+'  •  '+P.hitStreak+'/3':'');document.getElementById('bh').disabled=!P||P.healCharges<=0||P.hp>=5;
  requestAnimationFrame(frame);
 }
 reset();state='menu';requestAnimationFrame(frame);
